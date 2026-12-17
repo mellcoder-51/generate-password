@@ -28,7 +28,7 @@ def generate_password(length, use_digits=True, use_special=True):
         raise ValueError(f"Длина пароля должна быть не меньше {len(groups)}")
 
     all_chars = "".join(groups)
-    # Минимум по одному символу из каждой выбранной группы
+  
     password = [secrets.choice(group) for group in groups]
     password += [secrets.choice(all_chars) for _ in range(length - len(groups))]
     secrets.SystemRandom().shuffle(password)
